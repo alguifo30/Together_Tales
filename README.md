@@ -12,6 +12,7 @@ assets/audio/es/cap0-4.mp3  Narración del ejemplo en español (ElevenLabs)
 assets/audio/en/cap0-4.mp3  Narración del ejemplo en inglés (ElevenLabs)
 assets/img/                 Portada, cuadros, logo sin fondo y favicon
 .nojekyll                   Le indica a GitHub Pages que sirva los archivos tal cual
+previews/                   Capturas de la página en celular, tablet y escritorio (no hacen falta para que funcione)
 ```
 
 ## Publicar en GitHub Pages
@@ -46,6 +47,20 @@ GitHub solo muestra la página. Los datos van a tu cuenta de Google:
 - **Formularios**: en `index.html`, busca `STORY_PREFILL_URL` y `docs.google.com/forms` (botón de opinión). El script que crea los formularios y envía los correos vive en tu cuenta: script.google.com › *TogetherTales — Formularios*.
 - **Textos ES/EN**: en `index.html`, busca `var T =`. Cada clave tiene su versión `es` y `en` con el mismo mensaje.
 - **Ejemplo narrado** ("Escucha un ejemplo"): en `index.html`, busca `var SCENES =`.
+
+## Celular, tablet y escritorio
+
+La página se adapta sola al tamaño de la pantalla. Se probó en:
+
+| Pantalla | Ancho | Cómo se ve |
+|---|---|---|
+| Celular pequeño | 360 px | Imagen arriba, texto debajo; menú compacto (logo + ES/EN) |
+| iPhone / Android | 390–430 px | Igual, con botón "Crear historia" en el menú desde 431 px |
+| Tablet vertical | 768 px | Imagen arriba; lecciones en 2 columnas; reproductor 4:3 |
+| Tablet horizontal | 1024 px | Imagen a la derecha y texto a la izquierda sin taparse |
+| Laptop y escritorio | 1280–1440 px | Diseño completo |
+
+En la carpeta `previews/` está cada tamaño: `-inicio.jpg` (lo primero que se ve) y `-pagina-completa.jpg`. `todas-las-pantallas.jpg` las muestra lado a lado.
 
 ## Idioma
 
