@@ -61,6 +61,7 @@ a{color:#FFC477}a:hover{color:#FFE2B5}
 .tt-lang{min-width:44px;min-height:40px;padding:0 12px;border:0;border-radius:999px;cursor:pointer;font:700 13px Inter,sans-serif;letter-spacing:.06em;background:transparent;color:#F6EFE6}
 .tt-lang.on{background:#FFFFFF;color:#1A1430}
 :focus-visible{outline:3px solid #FFC477;outline-offset:3px}
+#tt-form,#tt-form *{min-width:0}#tt-form{max-width:100%;box-sizing:border-box}
 /* play/pause: big pill only to start; a small pause button lives inside the scene while it plays */
 #tt-pause-mini{position:absolute;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:3;width:52px;height:52px;border-radius:50%;border:0;background:#FFC477;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(255,196,119,.6),0 10px 26px rgba(0,0,0,.35);animation:ttMiniPulse 2.2s ease-out infinite;transition:transform .25s}
 #tt-pause-mini:hover{transform:scale(1.08)}
@@ -105,7 +106,14 @@ footer a{display:inline-block;padding:10px 0}.tt-more summary::-webkit-details-m
   .tt-how video + span svg{width:30px;height:30px}
 }
 @media (max-width:600px){
-  .tt-stage{aspect-ratio:4/5!important}
+  /* film: show the whole 16:9 scene on top, text below it (nothing cropped) */
+  .tt-stage{aspect-ratio:auto!important;height:calc((100vw - 32px) * 0.5625 + 290px);min-height:0!important}
+  .tt-scene{top:56px!important;bottom:auto!important;height:auto!important;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+  #pelicula.playing .tt-scene.on{transform:scale(1.04)!important;transform-origin:50% 40%}
+  .tt-stageshade{background:linear-gradient(0deg,rgba(8,11,28,1) 0%,rgba(8,11,28,.92) 42%,rgba(8,11,28,0) 50%)!important}
+  /* form: never wider than its card */
+  #empezar > div{padding:18px!important;border-radius:28px!important}
+  #tt-form{padding:20px!important}
   #tt-cap-big{font-size:46px!important}
   #tt-cap-title{font-size:24px!important}
   #tt-cap-body{font-size:14px!important;margin-top:10px!important}
@@ -233,7 +241,7 @@ footer a{display:inline-block;padding:10px 0}.tt-more summary::-webkit-details-m
 <path d="M-40 260 C 260 120, 600 420, 900 220 S 1380 80, 1660 200" fill="none" stroke="#FFE2B5" stroke-width="2" stroke-linecap="round" stroke-dasharray="1400" opacity=".7" class="tt-rib" style="animation:ttDraw 9s ease-in-out -3s infinite alternate"></path>
 </svg>
 <span class="tt-fly" aria-hidden="true" style="left:3%;bottom:2%;width:3px;height:3px;animation:ttFly 5.0s ease-out -0.0s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:44%;bottom:19%;width:5px;height:5px;animation:ttFly 6.3s ease-out -0.83s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:85%;bottom:6%;width:7px;height:7px;animation:ttFly 7.6s ease-out -1.66s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:32%;bottom:23%;width:3px;height:3px;animation:ttFly 8.9s ease-out -2.49s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:73%;bottom:10%;width:5px;height:5px;animation:ttFly 10.2s ease-out -3.32s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:20%;bottom:27%;width:7px;height:7px;animation:ttFly 5.0s ease-out -4.15s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:61%;bottom:14%;width:3px;height:3px;animation:ttFly 6.3s ease-out -4.98s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:8%;bottom:31%;width:5px;height:5px;animation:ttFly 7.6s ease-out -5.81s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:49%;bottom:18%;width:7px;height:7px;animation:ttFly 8.9s ease-out -6.64s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:90%;bottom:5%;width:3px;height:3px;animation:ttFly 10.2s ease-out -0.47s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:37%;bottom:22%;width:5px;height:5px;animation:ttFly 5.0s ease-out -1.3s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:78%;bottom:9%;width:7px;height:7px;animation:ttFly 6.3s ease-out -2.13s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:25%;bottom:26%;width:3px;height:3px;animation:ttFly 7.6s ease-out -2.96s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:66%;bottom:13%;width:5px;height:5px;animation:ttFly 8.9s ease-out -3.79s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:13%;bottom:30%;width:7px;height:7px;animation:ttFly 10.2s ease-out -4.62s infinite"></span><span class="tt-fly" aria-hidden="true" style="left:54%;bottom:17%;width:3px;height:3px;animation:ttFly 5.0s ease-out -5.45s infinite"></span>
-<div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,11,28,.95) 0%, rgba(8,11,28,.35) 45%, rgba(8,11,28,0) 70%), linear-gradient(90deg, rgba(8,11,28,.6) 0%, rgba(8,11,28,0) 55%); pointer-events: none"></div>
+<div class="tt-stageshade" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,11,28,.95) 0%, rgba(8,11,28,.35) 45%, rgba(8,11,28,0) 70%), linear-gradient(90deg, rgba(8,11,28,.6) 0%, rgba(8,11,28,0) 55%); pointer-events: none"></div>
 <div style="position: absolute; top: 22px; left: 24px; right: 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center">
 <span style="display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; background: rgba(10,15,36,.6); backdrop-filter: blur(10px); font-size: 13px; font-weight: 600; color: #FFE2B5; border: 1px solid rgba(255,196,119,.25)">
 <span style="display: inline-flex; align-items: flex-end; gap: 3px; height: 16px">
@@ -366,12 +374,12 @@ footer a{display:inline-block;padding:10px 0}.tt-more summary::-webkit-details-m
 <input id="tt-likes" placeholder="Dinosaurios, fútbol, el espacio, princesas, animales…" data-i18n-placeholder="phLikes" style="min-height: 50px; padding: 0 16px; border-radius: 14px; border: 1px solid #DCCDB9; font: 16px Inter, sans-serif; color: #1A1430; background: #FFFBF5; width: 100%; box-sizing: border-box"></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><label for="tt-lesson" style="font-size: 14px; font-weight: 700"><span data-i18n="lblLesson">¿Qué quieres enseñarle esta noche?</span></label>
 <select id="tt-lesson" style="min-height: 50px; padding: 0 16px; border-radius: 14px; border: 1px solid #DCCDB9; font: 16px Inter, sans-serif; color: #1A1430; background: #FFFBF5; width: 100%; box-sizing: border-box; appearance: auto">
-<option value="Valentía · Courage"><span data-i18n="les1">Valentía</span></option>
-<option value="Bondad · Kindness"><span data-i18n="les2">Bondad</span></option>
-<option value="Confianza · Confidence"><span data-i18n="les3">Confianza</span></option>
-<option value="Amistad · Friendship"><span data-i18n="les4">Amistad</span></option>
-<option value="Honestidad · Honesty"><span data-i18n="les5">Honestidad</span></option>
-<option value="Paciencia · Patience"><span data-i18n="les6">Paciencia</span></option>
+<option value="Valentía · Courage" data-i18n="les1">Valentía</option>
+<option value="Bondad · Kindness" data-i18n="les2">Bondad</option>
+<option value="Confianza · Confidence" data-i18n="les3">Confianza</option>
+<option value="Amistad · Friendship" data-i18n="les4">Amistad</option>
+<option value="Honestidad · Honesty" data-i18n="les5">Honestidad</option>
+<option value="Paciencia · Patience" data-i18n="les6">Paciencia</option>
 </select></div>
 <details class="tt-more" style="border: 1px dashed #D9B98F; border-radius: 18px; padding: 14px 16px; background: #FFF6EA">
 <summary style="cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: #1A1430; list-style: none; min-height: 32px"><span class="tt-more-arrow" aria-hidden="true" style="display: inline-block; color: #E07A3A; transition: transform .25s">&#9656;</span><span><span data-i18n="moreTitle">Hazla inolvidable (opcional)</span></span></summary>
